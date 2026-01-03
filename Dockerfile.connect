@@ -1,0 +1,29 @@
+# ============================================================================
+# Kafka Connect with Debezium PostgreSQL Connector
+# ============================================================================
+# This Dockerfile extends the base Kafka Connect image and installs
+# the Debezium PostgreSQL connector for CDC (Change Data Capture)
+# ============================================================================
+
+FROM confluentinc/cp-kafka-connect-base:7.5.0
+
+# Set maintainer label
+LABEL maintainer="Data Engineering Portfolio Project"
+LABEL description="Kafka Connect with Debezium PostgreSQL Connector for CDC"
+
+# Install Debezium PostgreSQL Connector using Confluent Hub
+# Using version 2.2.1 which is available on Confluent Hub
+RUN confluent-hub install --no-prompt debezium/debezium-connector-postgresql:2.2.1
+
+# BigQuery Sink Connector (for Phase 4)
+# Using version 2.5.6 which is the latest available
+RUN confluent-hub install --no-prompt wepay/kafka-connect-bigquery:2.5.6
+
+# Set the plugin path
+ENV CONNECT_PLUGIN_PATH="/usr/share/java,/usr/share/confluent-hub-components"
+
+# Expose the REST API port
+EXPOSE 8083
+
+# The base image already has the appropriate entrypoint
+# No additional CMD needed

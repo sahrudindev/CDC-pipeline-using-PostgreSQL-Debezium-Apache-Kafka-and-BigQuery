@@ -1,0 +1,26 @@
+version: 2
+
+sources:
+  - name: cdc_raw
+    description: "Raw CDC data from Debezium via Kafka Connect BigQuery Sink"
+    database: "{{ var('source_database') }}"
+    schema: "{{ var('source_schema') }}"
+    
+    tables:
+      - name: raw_orders
+        description: "Raw CDC events from ecom_orders table with full Debezium envelope"
+        columns:
+          - name: before
+            description: "Previous state of the row (null for INSERT, contains data for UPDATE/DELETE)"
+          - name: after
+            description: "New state of the row (null for DELETE, contains data for INSERT/UPDATE)"
+          - name: source
+            description: "Debezium source metadata (connector, db, table, timestamps)"
+          - name: op
+            description: "Operation type: c=create, u=update, d=delete, r=read(snapshot)"
+          - name: ts_ms
+            description: "Debezium processing timestamp in milliseconds"
+          - name: kafka_key
+            description: "Kafka message key (order_id)"
+          - name: kafka_timestamp
+            description: "Kafka message timestamp (injected by SMT)"

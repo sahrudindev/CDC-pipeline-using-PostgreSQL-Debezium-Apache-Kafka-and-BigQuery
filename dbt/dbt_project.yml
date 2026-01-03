@@ -1,0 +1,20 @@
+name: 'cdc_pipeline'
+version: '1.0.0'
+config-version: 2
+
+profile: 'cdc_pipeline'
+
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+vars:
+  source_database: "{{ env_var('GCP_PROJECT_ID') }}"
+  source_schema: "cdc_raw"

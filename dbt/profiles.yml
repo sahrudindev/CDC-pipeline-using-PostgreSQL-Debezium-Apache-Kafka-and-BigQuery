@@ -1,0 +1,32 @@
+# ============================================================================
+# dbt Profile Configuration
+# ============================================================================
+# Copy this to ~/.dbt/profiles.yml or set DBT_PROFILES_DIR environment variable
+# ============================================================================
+
+cdc_pipeline:
+  target: dev
+  outputs:
+    dev:
+      type: bigquery
+      method: service-account
+      project: "{{ env_var('GCP_PROJECT_ID') }}"
+      dataset: cdc_marts
+      threads: 4
+      timeout_seconds: 300
+      location: US
+      keyfile: "{{ env_var('GOOGLE_APPLICATION_CREDENTIALS') }}"
+      priority: interactive
+      retries: 3
+
+    prod:
+      type: bigquery
+      method: service-account
+      project: "{{ env_var('GCP_PROJECT_ID') }}"
+      dataset: cdc_marts_prod
+      threads: 8
+      timeout_seconds: 600
+      location: US
+      keyfile: "{{ env_var('GOOGLE_APPLICATION_CREDENTIALS') }}"
+      priority: batch
+      retries: 5

@@ -1,0 +1,17 @@
+# ============================================================================
+# Python Dependencies for CDC Pipeline
+# ============================================================================
+
+# Database connectivity
+psycopg2-binary==2.9.9
+
+# Fake data generation
+faker==22.0.0
+
+# (Optional) For future phases - BigQuery integration
+# google-cloud-bigquery==3.14.0
+# google-cloud-bigquery-storage==2.24.0
+
+# (Optional) For Kafka consumer testing
+# confluent-kafka==2.3.0
+# fastavro==1.9.3
